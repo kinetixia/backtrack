@@ -1,13 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/banner-still.webp">
-    <img src="docs/images/banner.webp" width="100%" alt="A page from a squared exercise book. A tower, a crooked gate and a bridge are drawn in blue pen. A red pen crosses out the gate, the gate disappears, and the tower and the bridge stay">
+    <img src="docs/images/banner.webp" width="100%" alt="The word backtrack on a page from a squared exercise book. A tower, a crooked gate and a bridge are drawn in blue pen. A red pen crosses out the gate, the gate disappears, and the tower and the bridge stay">
   </picture>
 </p>
 
 <h1 align="center">Undo one thing Claude did and keep the rest</h1>
 
-The gate came out crooked, but the bridge you built after it is fine. oops is a Claude Code plugin that takes out only the gate. Say "undo the saving change" and that change goes away. Everything made later stays, and so do your own edits.
+The gate came out crooked, but the bridge you built after it is fine. backtrack is a Claude Code plugin that takes out only the gate. Say "undo the saving change" and that change goes away. Everything made later stays, and so do your own edits.
+
+> backtrack used to be called oops. The plugin still installs as `oops`, and its history stays in `~/.oops`.
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> &nbsp;&nbsp;
@@ -23,7 +25,7 @@ The gate came out crooked, but the bridge you built after it is fine. oops is a 
 You need **Claude Code**, **Node.js 20+** and **git**. Run these two commands in Claude Code, one at a time.
 
 ```text
-/plugin marketplace add kinetixia/oops
+/plugin marketplace add kinetixia/backtrack
 ```
 
 ```text
@@ -62,7 +64,7 @@ Blue is Claude, green is a subagent, grey is you. Click a request to choose all 
 
 ## What it remembers
 
-| Change | Claude Code's `/rewind` | oops |
+| Change | Claude Code's `/rewind` | backtrack |
 | --- | --- | --- |
 | Edits by Claude | yes | yes |
 | Files changed only by a shell command | no | yes |
@@ -74,11 +76,11 @@ Blue is Claude, green is a subagent, grey is you. Click a request to choose all 
 
 The middle column follows the [checkpointing docs](https://code.claude.com/docs/en/checkpointing), read in December 2026. The two work side by side.
 
-Changes on neighbouring lines are kept apart. When a later step changed the same lines, oops writes nothing and names that step. You decide whether to undo both. Going back to an earlier moment stops too if it would take your own work with it. After an undo it reads the files again and tells you what it could not bring back.
+Changes on neighbouring lines are kept apart. When a later step changed the same lines, backtrack writes nothing and names that step. You decide whether to undo both. Going back to an earlier moment stops too if it would take your own work with it. After an undo it reads the files again and tells you what it could not bring back.
 
 ## Find the step that broke it
 
-If a command shows the problem, oops can look for the step where it started:
+If a command shows the problem, backtrack can look for the step where it started:
 
 ```text
 It worked before. Use oops to find what broke npm test.
@@ -116,12 +118,12 @@ Environment variables, all optional.
 Clone this repository and run the tool inside your project:
 
 ```sh
-node path/to/oops/cli/oops.mjs list
-node path/to/oops/cli/oops.mjs show 4
-node path/to/oops/cli/oops.mjs undo 4 --part 2
-node path/to/oops/cli/oops.mjs back 4 --file src/menu.ts
-node path/to/oops/cli/oops.mjs find -- npm test
-node path/to/oops/cli/oops.mjs forget --file .env --yes
+node path/to/backtrack/cli/oops.mjs list
+node path/to/backtrack/cli/oops.mjs show 4
+node path/to/backtrack/cli/oops.mjs undo 4 --part 2
+node path/to/backtrack/cli/oops.mjs back 4 --file src/menu.ts
+node path/to/backtrack/cli/oops.mjs find -- npm test
+node path/to/backtrack/cli/oops.mjs forget --file .env --yes
 ```
 
 `forget --file` takes one file out of every remembered step and stops keeping it, for example when it holds a password. `forget --yes` alone deletes the whole history of the project. Your files stay in both cases.
@@ -133,3 +135,18 @@ node path/to/oops/cli/oops.mjs forget --file .env --yes
 Not tested yet: Windows, macOS, and long everyday sessions with a real model.
 
 No dependencies, nothing to build, nothing sent anywhere. [MIT license](LICENSE), [security](SECURITY.md). The font is [Andika](ui/andika-OFL.txt).
+
+## More from Kinetixia
+
+| Project | What it does |
+| --- | --- |
+| [cobblecat](https://github.com/kinetixia/cobblecat) | Real streets for your game |
+| [kimpact](https://github.com/kinetixia/kimpact) | Physics of cars, people and things |
+| [fpsfit](https://github.com/kinetixia/fpsfit) | Makes games run faster |
+| [getaway](https://github.com/kinetixia/getaway) | Robberies, police and traffic |
+| [npcbit](https://github.com/kinetixia/npcbit) | Residents who talk and remember |
+| [bugrook](https://github.com/kinetixia/bugrook) | Finds bugs and security holes |
+| [playermind](https://github.com/kinetixia/playermind) | Where Roblox players get stuck |
+| [looplynx](https://github.com/kinetixia/looplynx) | Why a Roblox game stutters |
+| [stunttux](https://github.com/kinetixia/stunttux) | Tries Linux changes on a copy first |
+| [tungral](https://github.com/kinetixia/tungral) | Hardening for Debian |

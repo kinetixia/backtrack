@@ -1,20 +1,29 @@
-# oops po polsku
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/banner-still.webp">
+    <img src="images/banner.webp" width="100%" alt="Napis backtrack na kartce w kratkę. Niebieskim długopisem powstają wieża, krzywa brama i most. Czerwony długopis skreśla bramę, brama znika, a wieża i most zostają">
+  </picture>
+</p>
 
-Claude dołożył wieżę, bramę i most. Brama wyszła krzywo. oops zabiera samą bramę, a wieża i most zostają.
+# backtrack po polsku
+
+Claude dołożył wieżę, bramę i most. Brama wyszła krzywo. backtrack zabiera samą bramę, a wieża i most zostają.
+
+> backtrack nazywał się wcześniej oops. Plugin nadal instaluje się jako `oops`, a jego historia dalej leży w `~/.oops`.
 
 ## Instalacja
 
 Potrzebujesz Claude Code, Node.js 20 lub nowszego i gita. Wpisz w Claude Code po kolei:
 
 ```text
-/plugin marketplace add kinetixia/oops
+/plugin marketplace add kinetixia/backtrack
 ```
 
 ```text
 /plugin install oops@oops
 ```
 
-Uruchom Claude Code ponownie. Od tej chwili każda zmiana jest zapamiętywana. Wcześniejszych zmian oops nie zna.
+Uruchom Claude Code ponownie. Od tej chwili każda zmiana jest zapamiętywana. Wcześniejszych zmian backtrack nie zna.
 
 ## Jak używać
 
@@ -33,7 +42,7 @@ Pisz zwyczajnie, komendy nie są potrzebne.
 
 Na osi czasu niebieski to Claude, zielony to subagent, a szary to Ty. Kliknij polecenie, żeby wybrać wszystkie jego kroki. Możesz też cofnąć jeden plik albo jeden fragment kroku.
 
-Gdy późniejszy krok zmienił te same linijki, oops niczego nie rusza i mówi, który to krok. Ty decydujesz, czy cofnąć oba. Zmiany w sąsiednich linijkach sobie nie przeszkadzają, a plik może mieć już inną nazwę. Powrót do dawnego stanu też się zatrzyma, jeśli zabrałby Twoją własną pracę.
+Gdy późniejszy krok zmienił te same linijki, backtrack niczego nie rusza i mówi, który to krok. Ty decydujesz, czy cofnąć oba. Zmiany w sąsiednich linijkach sobie nie przeszkadzają, a plik może mieć już inną nazwę. Powrót do dawnego stanu też się zatrzyma, jeśli zabrałby Twoją własną pracę.
 
 ## Czego nie cofnie
 
@@ -48,3 +57,18 @@ Gdy późniejszy krok zmienił te same linijki, oops niczego nie rusza i mówi, 
 Nic nie jest wysyłane. Historia leży w `~/.oops/` na Twoim komputerze przez 30 dni. Są w niej też kopie małych ignorowanych plików, np. `.env`. Ich treść nigdy nie jest pokazywana. Jeden plik, np. z hasłem, usuniesz z całej historii poleceniem `node ścieżka/do/oops/cli/oops.mjs forget --file .env --yes` w folderze projektu. Ustaw `OOPS_IGNORED=off`, jeśli nie chcesz ich zapamiętywać, albo `OOPS=off`, żeby wyłączyć wszystko.
 
 Nie sprawdzono jeszcze działania na Windowsie i macOS.
+
+## Inne projekty Kinetixia
+
+| Projekt | Co robi |
+| --- | --- |
+| [cobblecat](https://github.com/kinetixia/cobblecat/blob/main/docs/START-PL.md) | Prawdziwe ulice w Twojej grze |
+| [kimpact](https://github.com/kinetixia/kimpact/blob/main/docs/START-PL.md) | Fizyka aut, ludzi i przedmiotów |
+| [fpsfit](https://github.com/kinetixia/fpsfit/blob/main/docs/START-PL.md) | Przyspiesza gry |
+| [getaway](https://github.com/kinetixia/getaway/blob/main/docs/START-PL.md) | Napady, policja i ruch uliczny |
+| [npcbit](https://github.com/kinetixia/npcbit/blob/main/docs/START-PL.md) | Mieszkańcy, którzy mówią i pamiętają |
+| [bugrook](https://github.com/kinetixia/bugrook/blob/main/docs/START-PL.md) | Znajduje błędy i dziury |
+| [playermind](https://github.com/kinetixia/playermind/blob/main/docs/START-PL.md) | Gdzie utykają gracze Roblox |
+| [looplynx](https://github.com/kinetixia/looplynx/blob/main/docs/START-PL.md) | Czemu gra Roblox się zacina |
+| [stunttux](https://github.com/kinetixia/stunttux/blob/main/docs/START-PL.md) | Sprawdza zmiany w Linuksie na kopii |
+| [tungral](https://github.com/kinetixia/tungral) | Zabezpieczenie Debiana |
